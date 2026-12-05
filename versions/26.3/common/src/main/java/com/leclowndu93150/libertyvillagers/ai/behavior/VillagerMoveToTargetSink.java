@@ -4,7 +4,6 @@ import com.leclowndu93150.libertyvillagers.config.LibertyVillagersConfig;
 import com.leclowndu93150.libertyvillagers.config.VillagerPathfindingConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.Brain;
@@ -15,6 +14,7 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.Vec3;
@@ -164,7 +164,7 @@ public class VillagerMoveToTargetSink extends MoveToTargetSink {
 
     private boolean lastDitchAttemptToFindPath(Mob mob, long time) {
         VillagerPathfindingConfig config = LibertyVillagersConfig.pathfinding();
-        if (!config.villagerWanderingFix || mob.getType() != EntityTypes.VILLAGER || walkTarget == null
+        if (!config.villagerWanderingFix || !(mob instanceof Villager) || walkTarget == null
                 || previousEntityPosTime <= 0 || time - previousEntityPosTime <= STUCK_TIME) {
             return false;
         }

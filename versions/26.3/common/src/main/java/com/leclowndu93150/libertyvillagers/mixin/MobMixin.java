@@ -5,12 +5,12 @@ import com.leclowndu93150.libertyvillagers.config.LibertyVillagersConfig;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,7 +21,7 @@ public abstract class MobMixin {
     private PathNavigation libertyvillagers$createNavigation(Mob mob, Level level, Operation<PathNavigation> original) {
         PathNavigation navigation = original.call(mob, level);
         EntityType<?> type = mob.getType();
-        if (navigation.getClass() == GroundPathNavigation.class && (type == EntityTypes.VILLAGER || type == EntityTypes.IRON_GOLEM)) {
+        if (navigation.getClass() == GroundPathNavigation.class && (mob instanceof Villager || type == EntityTypes.IRON_GOLEM)) {
             return new LibertyGroundPathNavigation(mob, level);
         }
         return navigation;
@@ -29,7 +29,7 @@ public abstract class MobMixin {
 
     @ModifyReturnValue(method = "getMaxFallDistance", at = @At("RETURN"))
     private int libertyvillagers$maxFallDistance(int original) {
-        return ((Entity) (Object) this).getType() == EntityTypes.VILLAGER
+        return (Object) this instanceof Villager
                 ? LibertyVillagersConfig.pathfinding().villagerSafeFallDistance
                 : original;
     }

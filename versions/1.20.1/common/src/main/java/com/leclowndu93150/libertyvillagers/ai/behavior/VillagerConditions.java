@@ -4,7 +4,6 @@ import com.leclowndu93150.libertyvillagers.config.LibertyVillagersConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.npc.Villager;
@@ -29,7 +28,7 @@ public final class VillagerConditions {
     }
 
     public static boolean canWalkToWantedItem(LivingEntity entity) {
-        if (entity.getType() != EntityType.VILLAGER || !(entity instanceof Villager villager)) return true;
+        if (!(entity instanceof Villager villager)) return true;
         return villager.canPickUpLoot() && villager.getBrain().getMemory(MemoryModuleType.NEAREST_VISIBLE_WANTED_ITEM)
                 .map(item -> villager.getInventory().canAddItem(item.getItem()))
                 .orElse(true);

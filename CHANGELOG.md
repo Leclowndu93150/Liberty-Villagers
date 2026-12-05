@@ -13,6 +13,7 @@ Liberty's Villagers has been rewritten from scratch. The features are the same, 
 ## Better mod compatibility
 
 - **Plays nicer with other mods**, especially ones that also change villagers or mob behaviour.
+- **Works with MCA Reborn.** With recent MCA Reborn versions, MCA villagers do Liberty's profession work: armorers repair golems, clerics heal, fishermen fish, farmers harvest and replant, and villagers feed animals. Liberty's pathfinding, climbing and fall distance options also apply to them, while MCA keeps its own navigation.
 - **Only villagers are changed.** Piglins, wardens, frogs and other mobs no longer pick up Liberty's villager behaviour by accident.
 - **Lighter on performance.** Villager and golem pathfinding does less work, and the mod no longer runs checks on every mob in the world.
 - **On NeoForge, the config screen opens from the mod list.**

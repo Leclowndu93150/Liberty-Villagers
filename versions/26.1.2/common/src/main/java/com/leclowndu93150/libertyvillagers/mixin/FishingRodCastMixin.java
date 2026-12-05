@@ -3,8 +3,8 @@ package com.leclowndu93150.libertyvillagers.mixin;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.properties.conditional.FishingRodCast;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -16,6 +16,6 @@ public abstract class FishingRodCastMixin {
     @ModifyReturnValue(method = "get", at = @At("RETURN"))
     private boolean libertyvillagers$villagerCast(boolean original, ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner,
                                                   int seed, ItemDisplayContext context) {
-        return original || (owner != null && owner.getType() == EntityType.VILLAGER);
+        return original || owner instanceof Villager;
     }
 }

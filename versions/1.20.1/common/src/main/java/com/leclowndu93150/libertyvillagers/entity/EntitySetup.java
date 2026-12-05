@@ -13,6 +13,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
@@ -28,8 +29,8 @@ public final class EntitySetup {
 
     public static void onLoad(Entity entity, ServerLevel level) {
         EntityType<?> type = entity.getType();
-        if (type == EntityType.VILLAGER) {
-            setupVillager((Mob) entity);
+        if (entity instanceof Villager villager) {
+            setupVillager(villager);
         } else if (type == EntityType.IRON_GOLEM) {
             setupGolem((Mob) entity);
         } else if (type == EntityType.BEE) {
@@ -56,7 +57,7 @@ public final class EntitySetup {
             villager.setPathfindingMalus(BlockPathTypes.POWDER_SNOW, -1);
             villager.setPathfindingMalus(BlockPathTypes.DANGER_POWDER_SNOW, 16);
         }
-        if (villager.getMainHandItem().is(Items.FISHING_ROD)) {
+        if (villager.getType() == EntityType.VILLAGER && villager.getMainHandItem().is(Items.FISHING_ROD)) {
             villager.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         }
         applyFollowRange(villager);

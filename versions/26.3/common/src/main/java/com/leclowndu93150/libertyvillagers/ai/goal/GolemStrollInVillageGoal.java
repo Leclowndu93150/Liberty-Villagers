@@ -5,7 +5,6 @@ import com.leclowndu93150.libertyvillagers.config.LibertyVillagersConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.GolemRandomStrollInVillageGoal;
 import net.minecraft.world.entity.ai.util.AirRandomPos;
@@ -75,7 +74,7 @@ public class GolemStrollInVillageGoal extends GolemRandomStrollInVillageGoal {
     @Nullable
     private Vec3 positionTowardsVillagerWhoWantsGolem() {
         ServerLevel level = (ServerLevel) mob.level();
-        List<Villager> villagers = level.getEntities(EntityTypes.VILLAGER,
+        List<Villager> villagers = level.getEntitiesOfClass(Villager.class,
                 mob.getBoundingBox().inflate(LibertyVillagersConfig.pathfinding().findPOIRange),
                 villager -> villager.wantsToSpawnGolem(level.getGameTime()));
         if (villagers.isEmpty()) {

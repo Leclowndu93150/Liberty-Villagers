@@ -10,7 +10,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.DebugPackets;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.behavior.AcquirePoi;
@@ -20,6 +19,7 @@ import net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.pathfinder.Path;
 import org.apache.commons.lang3.mutable.MutableLong;
 import org.jetbrains.annotations.Nullable;
@@ -113,7 +113,7 @@ public final class LibertyAcquirePoi {
 
     private static boolean isNightForVillager(ServerLevel level, PathfinderMob mob, MemoryModuleType<GlobalPos> acquiringMemory) {
         return LibertyVillagersConfig.general().villagersDontLookForWorkstationsAtNight
-                && mob.getType() == EntityType.VILLAGER
+                && mob instanceof Villager
                 && acquiringMemory != MemoryModuleType.HOME
                 && level.getDayTime() % TICKS_PER_DAY > NIGHT_START;
     }
