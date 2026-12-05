@@ -22,6 +22,18 @@ prism {
         author("Leclowndu93150")
         author("gitsh01")
     }
+    publishing {
+        changelogFile = "CHANGELOG.md"
+        type = STABLE
+        curseforge {
+            accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+            projectId = "1334457"
+        }
+        dependencies {
+            requires("baguettelib")
+            requires("yacl")
+        }
+    }
 
     version("1.20.1") {
         parchmentMinecraftVersion = "1.20.1"
@@ -36,6 +48,7 @@ prism {
             loaderVersion = "0.19.5"
             rawProject { gameTests() }
             fabricApi("0.92.9+1.20.1")
+            publishingDependencies { requires("fabric-api") }
             dependencies {
                 modImplementation("com.leclowndu93150.baguettelib:baguettelib-1.20.1-fabric:2.0.7")
                 modCompileOnly("dev.isxander:yet-another-config-lib:3.6.6+1.20.1-fabric")
@@ -68,6 +81,7 @@ prism {
             loaderVersion = "0.19.5"
             rawProject { gameTests() }
             fabricApi("0.116.17+1.21.1")
+            publishingDependencies { requires("fabric-api") }
             dependencies {
                 modImplementation("com.leclowndu93150.baguettelib:baguettelib-1.21.1-fabric:2.0.7")
                 modCompileOnly("dev.isxander:yet-another-config-lib:3.8.1+1.21.1-fabric")
@@ -94,6 +108,7 @@ prism {
             loaderVersion = "0.19.5"
             rawProject { gameTests() }
             fabricApi("0.155.3+26.1.2")
+            publishingDependencies { requires("fabric-api") }
             dependencies {
                 modImplementation("com.leclowndu93150.baguettelib:baguettelib-26.1.2-fabric:2.0.7")
                 modCompileOnly("dev.isxander:yet-another-config-lib:3.9.7+26.1-fabric")
@@ -120,6 +135,7 @@ prism {
             loaderVersion = "0.19.5"
             rawProject { gameTests() }
             fabricApi("0.161.0+26.2")
+            publishingDependencies { requires("fabric-api") }
             dependencies {
                 modImplementation("com.leclowndu93150.baguettelib:baguettelib-26.2-fabric:2.0.7")
                 modCompileOnly("dev.isxander:yet-another-config-lib:3.9.7+26.2-fabric")
@@ -149,6 +165,7 @@ prism {
             loaderVersion = "0.19.5"
             rawProject { gameTests() }
             fabricApi("0.165.0+26.3")
+            publishingDependencies { requires("fabric-api") }
             dependencies {
                 modImplementation("com.leclowndu93150.baguettelib:baguettelib-26.3-fabric:2.0.7")
                 modCompileOnly("dev.isxander:yet-another-config-lib:3.9.7+26.3-fabric")
