@@ -15,11 +15,12 @@ import java.util.Optional;
 public class LibertySleepInBed extends SleepInBed {
     @Override
     protected boolean checkExtraStartConditions(ServerLevel level, LivingEntity entity) {
-        if (entity.isPassenger()) {
+        Brain<?> brain = entity.getBrain();
+        Optional<GlobalPos> homeMemory = brain.getMemory(MemoryModuleType.HOME);
+        if (entity.isPassenger() || homeMemory.isEmpty()) {
             return false;
         }
-        Brain<?> brain = entity.getBrain();
-        GlobalPos home = brain.getMemory(MemoryModuleType.HOME).get();
+        GlobalPos home = homeMemory.get();
         if (level.dimension() != home.dimension()) {
             return false;
         }

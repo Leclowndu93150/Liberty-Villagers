@@ -6,6 +6,10 @@ Liberty's Villagers has been rewritten from scratch. The features are the same, 
 - 1.21.1 for Fabric and NeoForge
 - 26.1.2, 26.2 and 26.3 for Fabric and NeoForge
 
+## New
+
+- **Fishermen store their catch in their barrel.** Fish go straight into the fisherman's work barrel instead of landing on the shore. If the barrel is full or missing, the fish drops like before. Can be turned off with the new "Fishermen Store Catch In Barrel" option.
+
 ## Better mod compatibility
 
 - **Plays nicer with other mods**, especially ones that also change villagers or mob behaviour.
@@ -15,6 +19,7 @@ Liberty's Villagers has been rewritten from scratch. The features are the same, 
 
 ## Fixes
 
+- **Fixed a crash when a villager tried to go to bed after losing its home**, seen in modpacks with Canary.
 - **Armorers, clerics, feeding and fishing work again.** Armorers repairing golems, clerics throwing healing potions, villagers feeding animals and fishermen fishing never ran in some previous builds. They all work again.
 - **Teleport when stuck** is off by default and capped at 3 blocks.
 - **Villagers keep their items on load.** Villagers used to lose every item that was not on their wanted list each time they loaded, including items from other mods. Only the fishing rod is removed now.

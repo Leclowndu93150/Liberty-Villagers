@@ -24,5 +24,6 @@ public class VillagersProfessionConfig {
     public boolean fishermanFish = true;
     public int fishermanFindWaterRange = 10;
     public int fishermanFishingWaterRange = 5;
+    public boolean fishermanStoresCatchInBarrel = true;
     public boolean librariansLookAtBooks = true;
 }

@@ -34,11 +34,14 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.FarmlandBlock;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.pathfinder.PathType;
 
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 
 public final class LibertyVillagersGameTests {
@@ -67,6 +70,7 @@ public final class LibertyVillagersGameTests {
                 new Case("armorer_repairs_golem", BEHAVIOUR_TICKS, false, LibertyVillagersGameTests::armorerRepairsGolem),
                 new Case("cleric_heals_villager", BEHAVIOUR_TICKS, false, LibertyVillagersGameTests::clericHealsVillager),
                 new Case("fisherman_casts_line", BEHAVIOUR_TICKS, false, LibertyVillagersGameTests::fishermanCastsLine),
+                new Case("fisherman_stores_catch_in_barrel", BEHAVIOUR_TICKS, false, LibertyVillagersGameTests::fishermanStoresCatchInBarrel),
                 new Case("villager_sleeps_in_bed", BEHAVIOUR_TICKS, true, LibertyVillagersGameTests::villagerSleepsInBed));
     }
 
@@ -130,9 +134,10 @@ public final class LibertyVillagersGameTests {
     }
 
     private static void doesNotTrample(GameTestHelper helper, EntityType<? extends Mob> type) {
+        BlockState moistFarmland = Blocks.FARMLAND.defaultBlockState().setValue(FarmlandBlock.MOISTURE, FarmlandBlock.MAX_MOISTURE);
         for (int x = 5; x <= 7; x++) {
             for (int z = 5; z <= 7; z++) {
-                helper.setBlock(x, FLOOR, z, Blocks.FARMLAND);
+                helper.setBlock(x, FLOOR, z, moistFarmland);
             }
         }
         Mob mob = helper.spawn(type, 6, GROUND + 3, 6);
@@ -218,6 +223,20 @@ public final class LibertyVillagersGameTests {
         }
         employed(helper, VillagerProfession.FISHERMAN, 4, 6);
         helper.succeedWhen(() -> helper.assertTrue(!helper.getLevel().getEntitiesOfClass(VillagerFishingHook.class, helper.getBounds()).isEmpty(), "Fisherman has not cast a fishing line"));
+    }
+
+    public static void fishermanStoresCatchInBarrel(GameTestHelper helper) {
+        helper.setTime(DAY_TIME);
+        helper.setBlock(2, GROUND, 6, Blocks.BARREL);
+        for (int x = 6; x <= 9; x++) {
+            for (int z = 4; z <= 8; z++) {
+                helper.setBlock(x, FLOOR, z, Blocks.WATER);
+            }
+        }
+        employed(helper, VillagerProfession.FISHERMAN, 4, 6);
+        BlockPos barrel = helper.absolutePos(new BlockPos(2, GROUND, 6));
+        helper.succeedWhen(() -> helper.assertTrue(helper.getLevel().getBlockEntity(barrel) instanceof BarrelBlockEntity container
+                && container.hasAnyOf(Set.of(Items.COD, Items.SALMON)), "Fisherman has not stored a fish in his barrel"));
     }
 
     public static void villagerSleepsInBed(GameTestHelper helper) {

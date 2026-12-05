@@ -2,10 +2,12 @@ package com.leclowndu93150.libertyvillagers.entity;
 
 import com.leclowndu93150.libertyvillagers.config.LibertyVillagersConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -13,9 +15,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.Optional;
 
 public class VillagerFishingHook extends FishingHook {
     private static final int MAX_LIFE_ON_GROUND = 1200;
@@ -92,12 +98,15 @@ public class VillagerFishingHook extends FishingHook {
         int damage = 0;
         if (getOwner() instanceof Villager villager && nibble > 0) {
             Item fish = level().getRandom().nextBoolean() ? Items.COD : Items.SALMON;
-            ItemEntity item = new ItemEntity(level(), getX(), getY(), getZ(), new ItemStack(fish));
-            double dx = villager.getX() - getX();
-            double dy = villager.getY() - getY();
-            double dz = villager.getZ() - getZ();
-            item.setDeltaMovement(dx * 0.1, dy * 0.1 + Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.08, dz * 0.1);
-            level().addFreshEntity(item);
+            ItemStack remainder = storeInBarrel(villager, new ItemStack(fish));
+            if (!remainder.isEmpty()) {
+                ItemEntity item = new ItemEntity(level(), getX(), getY(), getZ(), remainder);
+                double dx = villager.getX() - getX();
+                double dy = villager.getY() - getY();
+                double dz = villager.getZ() - getZ();
+                item.setDeltaMovement(dx * 0.1, dy * 0.1 + Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.08, dz * 0.1);
+                level().addFreshEntity(item);
+            }
             damage = 1;
         }
         if (onGround()) {
@@ -109,6 +118,20 @@ public class VillagerFishingHook extends FishingHook {
 
     @Override
     protected void onHitEntity(EntityHitResult result) {
+    }
+
+    private ItemStack storeInBarrel(Villager villager, ItemStack stack) {
+        if (!LibertyVillagersConfig.professions().fishermanStoresCatchInBarrel) {
+            return stack;
+        }
+        Optional<GlobalPos> jobSite = villager.getBrain().getMemory(MemoryModuleType.JOB_SITE);
+        if (jobSite.isEmpty() || jobSite.get().dimension() != level().dimension() || !level().isLoaded(jobSite.get().pos())) {
+            return stack;
+        }
+        if (level().getBlockEntity(jobSite.get().pos()) instanceof BarrelBlockEntity barrel) {
+            return HopperBlockEntity.addItem(null, barrel, stack, null);
+        }
+        return stack;
     }
 
     private boolean removeIfInvalidOwner() {

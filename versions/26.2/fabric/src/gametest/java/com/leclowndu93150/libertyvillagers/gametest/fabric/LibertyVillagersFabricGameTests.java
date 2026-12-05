@@ -60,6 +60,11 @@ public class LibertyVillagersFabricGameTests {
         LibertyVillagersGameTests.fishermanCastsLine(helper);
     }
 
+    @GameTest(structure = LibertyVillagersGameTests.STRUCTURE, maxTicks = LibertyVillagersGameTests.BEHAVIOUR_TICKS)
+    public void fishermanStoresCatchInBarrel(GameTestHelper helper) {
+        LibertyVillagersGameTests.fishermanStoresCatchInBarrel(helper);
+    }
+
     @GameTest(structure = LibertyVillagersGameTests.STRUCTURE, maxTicks = LibertyVillagersGameTests.BEHAVIOUR_TICKS, environment = LibertyVillagersGameTests.NIGHT_ENVIRONMENT)
     public void villagerSleepsInBed(GameTestHelper helper) {
         LibertyVillagersGameTests.villagerSleepsInBed(helper);
