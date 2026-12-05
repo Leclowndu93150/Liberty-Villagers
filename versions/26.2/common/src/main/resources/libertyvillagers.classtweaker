@@ -1,0 +1,16 @@
+classTweaker v1 official
+
+mutable field net/minecraft/world/entity/npc/villager/Villager FOOD_POINTS Ljava/util/Map;
+accessible field net/minecraft/world/entity/ai/behavior/WorkAtComposter COMPOSTABLE_ITEMS Ljava/util/List;
+mutable field net/minecraft/world/entity/ai/behavior/WorkAtComposter COMPOSTABLE_ITEMS Ljava/util/List;
+accessible field net/minecraft/world/entity/projectile/FishingHook DATA_BITING Lnet/minecraft/network/syncher/EntityDataAccessor;
+accessible field net/minecraft/world/entity/projectile/FishingHook syncronizedRandom Lnet/minecraft/util/RandomSource;
+accessible field net/minecraft/world/entity/projectile/FishingHook biting Z
+accessible field net/minecraft/world/entity/projectile/FishingHook outOfWaterTime I
+accessible field net/minecraft/world/entity/projectile/FishingHook life I
+accessible field net/minecraft/world/entity/projectile/FishingHook nibble I
+accessible field net/minecraft/world/entity/projectile/FishingHook timeUntilHooked I
+accessible field net/minecraft/world/entity/projectile/FishingHook openWater Z
+accessible method net/minecraft/world/entity/projectile/FishingHook checkCollision ()V
+accessible method net/minecraft/world/entity/projectile/FishingHook catchingFish (Lnet/minecraft/core/BlockPos;)V
+accessible method net/minecraft/world/entity/projectile/FishingHook calculateOpenWater (Lnet/minecraft/core/BlockPos;)Z

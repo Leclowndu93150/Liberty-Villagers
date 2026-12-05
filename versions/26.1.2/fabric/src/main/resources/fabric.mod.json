@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${description}",
+  "authors": [
+    "Leclowndu93150",
+    "gitsh01"
+  ],
+  "license": "${license}",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.leclowndu93150.libertyvillagers.fabric.LibertyVillagersFabric"
+    ],
+    "client": [
+      "com.leclowndu93150.libertyvillagers.fabric.LibertyVillagersFabricClient"
+    ]
+  },
+  "mixins": [
+    "${mod_id}.mixins.json"
+  ],
+  "accessWidener": "${mod_id}.classtweaker",
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "baguettelib": ">=2.0.7",
+    "yet_another_config_lib_v3": ">=3.9.7",
+    "minecraft": "~26.1.2",
+    "java": ">=${java_version}"
+  }
+}

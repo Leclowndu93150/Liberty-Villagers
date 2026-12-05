@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "libertyvillagers_gametest",
+  "version": "1.0.0",
+  "name": "Liberty's Villagers Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.leclowndu93150.libertyvillagers.gametest.fabric.LibertyVillagersFabricGameTests"
+    ]
+  },
+  "depends": {
+    "libertyvillagers": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

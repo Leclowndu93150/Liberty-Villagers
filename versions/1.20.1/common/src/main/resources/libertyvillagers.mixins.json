@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.leclowndu93150.libertyvillagers.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "${mod_id}.refmap.json",
+  "mixins": [
+    "BrainMixin",
+    "CatMixin",
+    "CatSpawnerMixin",
+    "FarmBlockMixin",
+    "IronGolemMixin",
+    "LivingEntityMixin",
+    "MobMixin",
+    "SecondaryPoiSensorMixin",
+    "VillagerGoalPackagesMixin",
+    "VillagerMixin",
+    "VillagerProfessionMixin"
+  ],
+  "client": [
+    "FishingHookMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
