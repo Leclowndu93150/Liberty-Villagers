@@ -6,19 +6,12 @@ Liberty's Villagers has been rewritten from scratch. The features are the same, 
 - 1.21.1 for Fabric and NeoForge
 - 26.1.2, 26.2 and 26.3 for Fabric and NeoForge
 
-## Existing worlds and configs
-
-- **Old worlds load as before.** The mod id is still `libertyvillagers` and the mod saves no custom data, so your villages work without migration.
-- **Your config is kept.** `config/LibertyVillagers.json` is read as it is. Your values stay, new options are added with their defaults and options that no longer exist are dropped.
-- **Clients don't need the mod.** No new blocks, items or entities are registered, so vanilla clients can still join a server that runs it.
-
 ## Better mod compatibility
 
-- **Far fewer mixins.** The mod went from 46 mixins to 12 (13 on 26.x). None of them overwrite or redirect vanilla code; they wrap it, so other mods that touch the same methods can work alongside it.
-- **Only villagers are affected.** The old version replaced vanilla AI tasks for every mob, which also changed piglins, wardens, frogs and others. Liberty's tasks now go only into villager brains.
-- **Lighter pathfinding.** Villagers and iron golems have their own navigation for stairs, glass panes, azaleas and long paths. The shared path cache is no longer altered, and the follow-range check that ran for every living entity is gone.
-- **Simpler golems, cats and bees.** Golems and cats use one mixin each. Bees and other pathing penalties are set when the mob spawns instead of through mixins.
-- **Config screen on NeoForge** now uses the built-in mod list config button.
+- **Plays nicer with other mods**, especially ones that also change villagers or mob behaviour.
+- **Only villagers are changed.** Piglins, wardens, frogs and other mobs no longer pick up Liberty's villager behaviour by accident.
+- **Lighter on performance.** Villager and golem pathfinding does less work, and the mod no longer runs checks on every mob in the world.
+- **On NeoForge, the config screen opens from the mod list.**
 
 ## Fixes
 
