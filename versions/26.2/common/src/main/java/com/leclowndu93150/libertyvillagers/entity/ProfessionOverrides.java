@@ -8,16 +8,15 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-import java.util.Collections;
-import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class ProfessionOverrides {
     private static final ImmutableSet<Block> BOOKSHELVES = ImmutableSet.of(Blocks.BOOKSHELF);
     private static final ImmutableSet<Block> WATER = ImmutableSet.of(Blocks.WATER);
-    private static final Set<Item> CHICKEN_FEED = Set.of(Items.PUMPKIN_SEEDS, Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS);
-    private static final Map<ImmutableSet<Item>, ImmutableSet<Item>> REQUESTED_ITEMS = Collections.synchronizedMap(new IdentityHashMap<>());
+    private static final Set<Item> CHICKEN_FEED = Set.of(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS);
+    private static final Map<String, RequestedItems> REQUESTED_ITEMS = new ConcurrentHashMap<>();
     private static int cachedRevision = -1;
 
     private ProfessionOverrides() {
@@ -38,7 +37,12 @@ public final class ProfessionOverrides {
             REQUESTED_ITEMS.clear();
             cachedRevision = revision;
         }
-        return REQUESTED_ITEMS.computeIfAbsent(original, key -> computeRequestedItems(profession, key));
+        RequestedItems cached = REQUESTED_ITEMS.get(profession);
+        if (cached == null || cached.original() != original) {
+            cached = new RequestedItems(original, computeRequestedItems(profession, original));
+            REQUESTED_ITEMS.put(profession, cached);
+        }
+        return cached.items();
     }
 
     private static ImmutableSet<Item> computeRequestedItems(String profession, ImmutableSet<Item> original) {
@@ -61,5 +65,8 @@ public final class ProfessionOverrides {
 
     private static ImmutableSet<Item> with(ImmutableSet<Item> original, Item... extra) {
         return ImmutableSet.<Item>builder().addAll(original).add(extra).build();
+    }
+
+    private record RequestedItems(ImmutableSet<Item> original, ImmutableSet<Item> items) {
     }
 }

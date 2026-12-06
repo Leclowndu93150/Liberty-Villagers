@@ -1,3 +1,8 @@
+# 3.0.1
+
+- **Butchers and other villagers pick up the items thrown to them again.** In 3.0.0, villagers could lose track of which items their job needs, so a farmer kept throwing seeds to a butcher who never picked them up. Fletchers, fishermen and others were affected too.
+- **Butchers and fletchers also pick up melon seeds** to feed chickens, instead of leaving them on the ground.
+
 # 3.0.0 - The Rewrite
 
 Liberty's Villagers has been rewritten from scratch. The features are the same, but the code underneath is new. It is smaller, more stable and much friendlier to other mods. All versions now share one codebase:

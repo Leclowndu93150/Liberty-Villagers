@@ -73,6 +73,8 @@ public final class LibertyVillagersGameTests {
                 new Case("cleric_heals_villager", BEHAVIOUR_TICKS, false, LibertyVillagersGameTests::clericHealsVillager),
                 new Case("fisherman_casts_line", BEHAVIOUR_TICKS, false, LibertyVillagersGameTests::fishermanCastsLine),
                 new Case("fisherman_stores_catch_in_barrel", BEHAVIOUR_TICKS, false, LibertyVillagersGameTests::fishermanStoresCatchInBarrel),
+                new Case("profession_wanted_items", CHECK_TICKS, false, LibertyVillagersGameTests::professionWantedItems),
+                new Case("butcher_picks_up_thrown_seeds", BEHAVIOUR_TICKS, false, LibertyVillagersGameTests::butcherPicksUpThrownSeeds),
                 new Case("villager_sleeps_in_bed", BEHAVIOUR_TICKS, true, LibertyVillagersGameTests::villagerSleepsInBed));
     }
 
@@ -239,6 +241,33 @@ public final class LibertyVillagersGameTests {
         BlockPos barrel = helper.absolutePos(new BlockPos(2, GROUND, 6));
         helper.succeedWhen(() -> helper.assertTrue(helper.getLevel().getBlockEntity(barrel) instanceof BarrelBlockEntity container
                 && container.hasAnyOf(Set.of(Items.COD, Items.SALMON)), "Fisherman has not stored a fish in his barrel"));
+    }
+
+    public static void professionWantedItems(GameTestHelper helper) {
+        Villager butcher = employed(helper, VillagerProfession.BUTCHER, 2, 2);
+        Villager armorer = employed(helper, VillagerProfession.ARMORER, 4, 2);
+        Villager fisherman = employed(helper, VillagerProfession.FISHERMAN, 6, 2);
+        Villager fletcher = employed(helper, VillagerProfession.FLETCHER, 8, 2);
+        Villager farmer = employed(helper, VillagerProfession.FARMER, 2, 8);
+        Villager unemployed = helper.spawn(EntityTypes.VILLAGER, 8, GROUND, 8);
+        helper.assertTrue(butcher.wantsToPickUp(helper.getLevel(), new ItemStack(Items.WHEAT_SEEDS)), "Butchers do not pick up wheat seeds");
+        helper.assertTrue(butcher.wantsToPickUp(helper.getLevel(), new ItemStack(Items.MELON_SEEDS)), "Butchers do not pick up melon seeds");
+        helper.assertTrue(fletcher.wantsToPickUp(helper.getLevel(), new ItemStack(Items.BEETROOT_SEEDS)), "Fletchers do not pick up beetroot seeds");
+        helper.assertTrue(fisherman.wantsToPickUp(helper.getLevel(), new ItemStack(Items.COD)), "Fishermen do not pick up cod");
+        helper.assertTrue(farmer.wantsToPickUp(helper.getLevel(), new ItemStack(Items.WHEAT_SEEDS)), "Farmers do not pick up wheat seeds");
+        helper.assertTrue(!armorer.wantsToPickUp(helper.getLevel(), new ItemStack(Items.WHEAT_SEEDS)), "Armorers pick up wheat seeds");
+        helper.assertTrue(!fisherman.wantsToPickUp(helper.getLevel(), new ItemStack(Items.WHEAT_SEEDS)), "Fishermen pick up wheat seeds");
+        helper.assertTrue(!butcher.wantsToPickUp(helper.getLevel(), new ItemStack(Items.COD)), "Butchers pick up cod");
+        helper.assertTrue(!unemployed.wantsToPickUp(helper.getLevel(), new ItemStack(Items.WHEAT_SEEDS)), "Unemployed villagers pick up wheat seeds");
+        List.of(butcher, armorer, fisherman, fletcher, farmer, unemployed).forEach(Villager::discard);
+        helper.succeed();
+    }
+
+    public static void butcherPicksUpThrownSeeds(GameTestHelper helper) {
+        Villager thrower = employed(helper, VillagerProfession.NITWIT, 4, 4);
+        thrower.getInventory().addItem(new ItemStack(Items.WHEAT_SEEDS, 64));
+        Villager butcher = employed(helper, VillagerProfession.BUTCHER, 7, 7);
+        helper.succeedWhen(() -> helper.assertTrue(butcher.getInventory().countItem(Items.WHEAT_SEEDS) > 0, "Butcher has not picked up the seeds thrown to it"));
     }
 
     public static void villagerSleepsInBed(GameTestHelper helper) {

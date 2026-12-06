@@ -65,6 +65,16 @@ public class LibertyVillagersFabricGameTests {
         LibertyVillagersGameTests.fishermanStoresCatchInBarrel(helper);
     }
 
+    @GameTest(structure = LibertyVillagersGameTests.STRUCTURE, maxTicks = LibertyVillagersGameTests.CHECK_TICKS)
+    public void professionWantedItems(GameTestHelper helper) {
+        LibertyVillagersGameTests.professionWantedItems(helper);
+    }
+
+    @GameTest(structure = LibertyVillagersGameTests.STRUCTURE, maxTicks = LibertyVillagersGameTests.BEHAVIOUR_TICKS)
+    public void butcherPicksUpThrownSeeds(GameTestHelper helper) {
+        LibertyVillagersGameTests.butcherPicksUpThrownSeeds(helper);
+    }
+
     @GameTest(structure = LibertyVillagersGameTests.STRUCTURE, maxTicks = LibertyVillagersGameTests.BEHAVIOUR_TICKS, environment = LibertyVillagersGameTests.NIGHT_ENVIRONMENT)
     public void villagerSleepsInBed(GameTestHelper helper) {
         LibertyVillagersGameTests.villagerSleepsInBed(helper);
