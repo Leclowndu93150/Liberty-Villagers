@@ -12,6 +12,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.food.VillagerFood;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 
 public class LibertyVillagersFabric implements ModInitializer {
     @Override
@@ -20,8 +21,12 @@ public class LibertyVillagersFabric implements ModInitializer {
         LibertyVillagers.init(loader.getConfigDir(), loader::isModLoaded,
                 (level, entity) -> level.getGameRules().get(GameRules.MOB_GRIEFING));
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> LibertyVillagersCommands.register(dispatcher));
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> VillagerStaticData.apply());
         ServerEntityEvents.ENTITY_LOAD.register(EntitySetup::onLoad);
-        DefaultItemComponentEvents.MODIFY.register(context -> VillagerStaticData.extraFood().forEach(item ->
-                context.modify(item, builder -> builder.set(DataComponents.VILLAGER_FOOD, new VillagerFood(1)))));
+        DefaultItemComponentEvents.MODIFY.register(context -> {
+            VillagerStaticData.apply();
+            VillagerStaticData.extraFood().forEach((item, points) ->
+                    context.modify(item, builder -> builder.set(DataComponents.VILLAGER_FOOD, new VillagerFood(points))));
+        });
     }
 }

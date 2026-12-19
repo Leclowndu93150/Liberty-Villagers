@@ -54,7 +54,12 @@ public final class ProfessionOverrides {
                 if (config.butchersFeedCows || config.butchersFeedSheep) items.add(Items.WHEAT);
                 yield items.build();
             }
-            case "farmer" -> config.farmersHarvestPumpkins ? with(original, Items.PUMPKIN_SEEDS, Items.PUMPKIN) : original;
+            case "farmer" -> {
+                ImmutableSet.Builder<Item> items = ImmutableSet.<Item>builder().addAll(original);
+                if (config.farmersHarvestPumpkins) items.add(Items.PUMPKIN_SEEDS, Items.PUMPKIN);
+                items.addAll(VillagerStaticData.farmerSeeds());
+                yield items.build();
+            }
             case "fisherman" -> config.fishermanFish ? with(original, Items.COD, Items.SALMON) : original;
             case "fletcher" -> config.fletchersFeedChickens ? with(original, CHICKEN_FEED.toArray(Item[]::new)) : original;
             case "leatherworker" -> config.leatherworkersFeedCows ? with(original, Items.WHEAT) : original;

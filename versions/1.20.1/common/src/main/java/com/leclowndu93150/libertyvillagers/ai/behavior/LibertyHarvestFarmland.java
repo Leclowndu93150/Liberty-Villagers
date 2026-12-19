@@ -1,6 +1,7 @@
 package com.leclowndu93150.libertyvillagers.ai.behavior;
 
 import com.google.common.collect.ImmutableMap;
+import com.leclowndu93150.libertyvillagers.entity.VillagerStaticData;
 import com.leclowndu93150.libertyvillagers.LibertyVillagers;
 import com.leclowndu93150.libertyvillagers.config.LibertyVillagersConfig;
 import com.leclowndu93150.libertyvillagers.config.VillagersProfessionConfig;
@@ -10,7 +11,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.ai.behavior.Behavior;
@@ -127,7 +127,8 @@ public class LibertyHarvestFarmland extends Behavior<Villager> {
                 SimpleContainer inventory = villager.getInventory();
                 for (int i = 0; i < inventory.getContainerSize(); i++) {
                     ItemStack stack = inventory.getItem(i);
-                    if (!stack.isEmpty() && stack.is(ItemTags.VILLAGER_PLANTABLE_SEEDS) && stack.getItem() instanceof BlockItem blockItem) {
+                    if (!stack.isEmpty() && VillagerStaticData.isFarmerSeed(stack) && stack.getItem() instanceof BlockItem blockItem
+                            && canPlant(stack, blockItem.getBlock().defaultBlockState(), level, aboveFarmlandPos)) {
                         place(level, villager, aboveFarmlandPos, blockItem.getBlock().defaultBlockState(), stack, i);
                         break;
                     }
@@ -235,7 +236,7 @@ public class LibertyHarvestFarmland extends Behavior<Villager> {
 
     private static boolean hasSeeds(Villager villager) {
         VillagersProfessionConfig config = LibertyVillagersConfig.professions();
-        return villager.getInventory().hasAnyMatching(stack -> stack.is(ItemTags.VILLAGER_PLANTABLE_SEEDS)
+        return villager.getInventory().hasAnyMatching(stack -> VillagerStaticData.isFarmerSeed(stack)
                 || (config.farmersHarvestMelons && (stack.is(Items.MELON_SLICE) || stack.is(Items.MELON_SEEDS)))
                 || (config.farmersHarvestPumpkins && (stack.is(Items.PUMPKIN) || stack.is(Items.PUMPKIN_SEEDS))));
     }
@@ -288,14 +289,21 @@ public class LibertyHarvestFarmland extends Behavior<Villager> {
         } else if (stack.is(Items.PUMPKIN)) {
             villager.getInventory().addItem(new ItemStack(Items.PUMPKIN_SEEDS, 3));
             plant = Blocks.PUMPKIN_STEM.defaultBlockState();
-        } else if ((stack.is(ItemTags.VILLAGER_PLANTABLE_SEEDS) || stack.is(Items.MELON_SEEDS) || stack.is(Items.PUMPKIN_SEEDS))
+        } else if ((VillagerStaticData.isFarmerSeed(stack) || stack.is(Items.MELON_SEEDS) || stack.is(Items.PUMPKIN_SEEDS))
                 && stack.getItem() instanceof BlockItem blockItem) {
             plant = blockItem.getBlock().defaultBlockState();
         } else {
             return false;
         }
+        if (!canPlant(stack, plant, level, pos)) {
+            return false;
+        }
         place(level, villager, pos, plant, stack, slot);
         return true;
+    }
+
+    private static boolean canPlant(ItemStack stack, BlockState plant, ServerLevel level, BlockPos pos) {
+        return !VillagerStaticData.farmerSeeds().contains(stack.getItem()) || plant.canSurvive(level, pos);
     }
 
     private static void place(ServerLevel level, Villager villager, BlockPos pos, BlockState plant, ItemStack stack, int slot) {

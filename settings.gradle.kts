@@ -6,6 +6,7 @@ pluginManagement {
         maven { url = uri("https://maven.fabricmc.net/") }
         maven { url = uri("https://maven.neoforged.net/releases") }
         maven { url = uri("https://repo.spongepowered.org/repository/maven-public/") }
+        maven { url = uri("https://nexus.gtnewhorizons.com/repository/public/") }
     }
 }
 
@@ -38,6 +39,11 @@ prism {
         neoforge()
     }
     version("26.3") {
+        common()
+        fabric()
+        neoforge()
+    }
+    version("26.4") {
         common()
         fabric()
         neoforge()

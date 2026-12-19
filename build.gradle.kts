@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.leclowndu93150"
-version = "3.0.1"
+version = "3.1.0"
 
 prism {
     curseMaven()
@@ -179,6 +179,34 @@ prism {
                 modImplementation("com.leclowndu93150.baguettelib:baguettelib-26.3-neoforge:2.0.7")
                 modCompileOnly("dev.isxander:yet-another-config-lib:3.9.7+26.3-neoforge")
                 modRuntimeOnly("dev.isxander:yet-another-config-lib:3.9.7+26.3-neoforge")
+            }
+        }
+    }
+
+    version("26.4") {
+        minecraftVersions("26.4", "26.4.1")
+        common {
+            modCompileOnly("com.leclowndu93150.baguettelib:baguettelib-26.4-common:2.0.9")
+            modCompileOnly("dev.isxander:yet-another-config-lib:3.9.12+26.4-neoforge")
+        }
+        fabric {
+            loaderVersion = "0.20.1"
+            rawProject { gameTests() }
+            fabricApi("0.169.4+26.4")
+            publishingDependencies { requires("fabric-api") }
+            dependencies {
+                modImplementation("com.leclowndu93150.baguettelib:baguettelib-26.4-fabric:2.0.9")
+                modCompileOnly("dev.isxander:yet-another-config-lib:3.9.12+26.4-fabric")
+                modRuntimeOnly("dev.isxander:yet-another-config-lib:3.9.12+26.4-fabric")
+            }
+        }
+        neoforge {
+            loaderVersion = "26.4.0.31-beta"
+            rawProject { gameTests() }
+            dependencies {
+                modImplementation("com.leclowndu93150.baguettelib:baguettelib-26.4-neoforge:2.0.9")
+                modCompileOnly("dev.isxander:yet-another-config-lib:3.9.12+26.4-neoforge")
+                modRuntimeOnly("dev.isxander:yet-another-config-lib:3.9.12+26.4-neoforge")
             }
         }
     }

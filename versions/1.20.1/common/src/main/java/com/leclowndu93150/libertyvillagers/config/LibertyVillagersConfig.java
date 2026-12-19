@@ -11,7 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class LibertyVillagersConfig {
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static final String FILE_NAME = "LibertyVillagers.json";
 
     private static LibertyVillagersConfig instance = new LibertyVillagersConfig();
@@ -32,6 +32,10 @@ public class LibertyVillagersConfig {
 
     public static int revision() {
         return revision;
+    }
+
+    public static void invalidate() {
+        revision++;
     }
 
     public static VillagersGeneralConfig general() {
@@ -99,5 +103,7 @@ public class LibertyVillagersConfig {
         if (catsConfig == null) catsConfig = new CatsConfig();
         if (animalsConfig == null) animalsConfig = new AnimalsConfig();
         if (debugConfig == null) debugConfig = new DebugConfig();
+        villagersGeneralConfig.extraFoodsHelp = VillagersGeneralConfig.EXTRA_FOODS_HELP;
+        villagersProfessionConfig.farmerExtraSeedsHelp = VillagersProfessionConfig.FARMER_EXTRA_SEEDS_HELP;
     }
 }

@@ -1,6 +1,13 @@
 package com.leclowndu93150.libertyvillagers.config;
 
+import com.google.gson.annotations.SerializedName;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class VillagersProfessionConfig {
+    public static final String FARMER_EXTRA_SEEDS_HELP = "farmerExtraSeeds: extra seeds farmers pick up and plant, for crops from other mods. One item ID per entry, for example farmersdelight:cabbage_seeds. Farmers already harvest any fully grown crop.";
+
     public boolean armorerHealsGolems = true;
     public int armorerHealsGolemsRange = 32;
     public boolean clericThrowsPotionsAtPlayers = true;
@@ -11,6 +18,9 @@ public class VillagersProfessionConfig {
     public boolean preferPlantSameCrop = true;
     public boolean farmersHarvestMelons = true;
     public boolean farmersHarvestPumpkins = true;
+    @SerializedName("_comment")
+    public String farmerExtraSeedsHelp = FARMER_EXTRA_SEEDS_HELP;
+    public List<String> farmerExtraSeeds = new ArrayList<>();
     public boolean butchersFeedChickens = true;
     public boolean butchersFeedCows = true;
     public boolean butchersFeedPigs = true;

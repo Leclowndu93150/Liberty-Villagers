@@ -45,6 +45,7 @@ import net.minecraft.world.level.pathfinder.PathType;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
+import com.leclowndu93150.libertyvillagers.entity.VillagerStaticData;
 
 public final class LibertyVillagersGameTests {
     public static final String STRUCTURE = LibertyVillagers.MOD_ID + ":gametest/arena";
@@ -66,6 +67,7 @@ public final class LibertyVillagersGameTests {
                 new Case("cat_loads", CHECK_TICKS, false, LibertyVillagersGameTests::catLoads),
                 new Case("brain_packages", CHECK_TICKS, false, LibertyVillagersGameTests::brainPackages),
                 new Case("food_and_wanted_items", CHECK_TICKS, false, LibertyVillagersGameTests::foodAndWantedItems),
+                new Case("configured_foods_and_seeds", CHECK_TICKS, false, LibertyVillagersGameTests::configuredFoodsAndSeeds),
                 new Case("villager_does_not_trample", CHECK_TICKS, false, LibertyVillagersGameTests::villagerDoesNotTrample),
                 new Case("golem_does_not_trample", CHECK_TICKS, false, LibertyVillagersGameTests::golemDoesNotTrample),
                 new Case("farmer_harvests_and_replants", BEHAVIOUR_TICKS, false, LibertyVillagersGameTests::farmerHarvestsAndReplants),
@@ -126,6 +128,30 @@ public final class LibertyVillagersGameTests {
         helper.assertTrue(villager.wantsToPickUp(helper.getLevel(), new ItemStack(Items.MELON_SLICE)), "Villagers do not pick up melon slices");
         helper.assertTrue(!villager.wantsToPickUp(helper.getLevel(), new ItemStack(Items.WHEAT_SEEDS)), "Unemployed villagers still pick up seeds");
         helper.assertTrue(WorkAtComposter.COMPOSTABLE_ITEMS.contains(Items.MELON_SEEDS), "Farmers do not compost melon seeds");
+        helper.succeed();
+    }
+
+    public static void configuredFoodsAndSeeds(GameTestHelper helper) {
+        List<String> foods = LibertyVillagersConfig.general().extraFoods;
+        List<String> seeds = LibertyVillagersConfig.professions().farmerExtraSeeds;
+        LibertyVillagersConfig.general().extraFoods = List.of("minecraft:apple=2", "not a valid id");
+        LibertyVillagersConfig.professions().farmerExtraSeeds = List.of("minecraft:sweet_berries");
+        VillagerStaticData.apply();
+        try {
+            Villager villager = helper.spawn(EntityTypes.VILLAGER, 6, GROUND, 6);
+            Villager farmer = employed(helper, VillagerProfession.FARMER, 2, 8);
+            helper.assertTrue(VillagerStaticData.extraFood().getOrDefault(Items.APPLE, 0) == 2, "Configured food points were not applied");
+            helper.assertTrue(villager.wantsToPickUp(helper.getLevel(), new ItemStack(Items.APPLE)), "Villagers do not pick up configured foods");
+            helper.assertTrue(farmer.wantsToPickUp(helper.getLevel(), new ItemStack(Items.SWEET_BERRIES)), "Farmers do not pick up configured seeds");
+            helper.assertTrue(!villager.wantsToPickUp(helper.getLevel(), new ItemStack(Items.SWEET_BERRIES)), "Non-farmers pick up configured seeds");
+            helper.assertTrue(VillagerStaticData.isFarmerSeed(new ItemStack(Items.SWEET_BERRIES)), "Farmers do not plant configured seeds");
+            villager.discard();
+            farmer.discard();
+        } finally {
+            LibertyVillagersConfig.general().extraFoods = foods;
+            LibertyVillagersConfig.professions().farmerExtraSeeds = seeds;
+            VillagerStaticData.apply();
+        }
         helper.succeed();
     }
 

@@ -1,3 +1,11 @@
+# 3.1.0
+
+- **Now available for Minecraft 26.4 and 26.4.1** on Fabric and NeoForge.
+- **Choose what villagers eat.** Add any food to the new "Extra Villager Foods" option, like `farmersdelight:pumpkin_slice`, and villagers pick it up, eat it and share it with each other to breed. Add `=points` to set how filling it is, like `farmersdelight:cabbage_rolls=4` (bread is worth 4).
+- **Choose what farmers plant.** Add seeds from other mods to the new "Extra Farmer Seeds" option, like `farmersdelight:cabbage_seeds`, and farmers pick them up, plant them and harvest the crop.
+- **Both lists are explained in the config file** (`config/LibertyVillagers.json`) and in the config screen tooltips.
+- **Food options in the config screen apply right away** instead of after a restart. On 26.3 and newer, changing which foods villagers eat still needs a restart.
+
 # 3.0.1
 
 - **Butchers and other villagers pick up the items thrown to them again.** In 3.0.0, villagers could lose track of which items their job needs, so a farmer kept throwing seeds to a butcher who never picked them up. Fletchers, fishermen and others were affected too.

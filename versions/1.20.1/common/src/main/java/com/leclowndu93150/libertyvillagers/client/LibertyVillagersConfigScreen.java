@@ -1,12 +1,15 @@
 package com.leclowndu93150.libertyvillagers.client;
 
 import com.leclowndu93150.libertyvillagers.config.LibertyVillagersConfig;
+import com.leclowndu93150.libertyvillagers.entity.VillagerStaticData;
 import dev.isxander.yacl3.api.ConfigCategory;
+import dev.isxander.yacl3.api.ListOption;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.api.controller.DoubleFieldControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerFieldControllerBuilder;
+import dev.isxander.yacl3.api.controller.StringControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.locale.Language;
@@ -36,7 +39,10 @@ public class LibertyVillagersConfigScreen {
     public static Screen create(Screen parent) {
         YetAnotherConfigLib.Builder builder = YetAnotherConfigLib.createBuilder()
                 .title(Component.translatable(PREFIX + "title"))
-                .save(LibertyVillagersConfig::save);
+                .save(() -> {
+                    LibertyVillagersConfig.save();
+                    VillagerStaticData.apply();
+                });
         LibertyVillagersConfig config = LibertyVillagersConfig.get();
         LibertyVillagersConfig defaults = new LibertyVillagersConfig();
         for (Map.Entry<String, String> entry : CATEGORIES.entrySet()) {
@@ -54,6 +60,10 @@ public class LibertyVillagersConfigScreen {
             Object fallback = categoryField.get(defaults);
             for (Field field : categoryField.getType().getFields()) {
                 if (Modifier.isStatic(field.getModifiers())) continue;
+                if (field.getType() == List.class) {
+                    builder.group(listOption(fieldName, field, current, fallback));
+                    continue;
+                }
                 Option<?> option = option(fieldName, field, current, fallback);
                 if (option != null) builder.option(option);
             }
@@ -93,6 +103,21 @@ public class LibertyVillagersConfigScreen {
                     .build();
         }
         return null;
+    }
+
+    private static ListOption<String> listOption(String categoryField, Field field, Object target, Object defaults) {
+        String key = PREFIX + "option." + categoryField + "." + field.getName();
+        return ListOption.<String>createBuilder()
+                .name(Component.translatable(key))
+                .description(OptionDescription.of(tooltip(key)))
+                .binding(strings(read(field, defaults)), () -> strings(read(field, target)), value -> write(field, target, strings(value)))
+                .controller(StringControllerBuilder::create)
+                .initial("")
+                .build();
+    }
+
+    private static List<String> strings(List<String> values) {
+        return values == null ? new ArrayList<>() : new ArrayList<>(values);
     }
 
     private static Component[] tooltip(String key) {

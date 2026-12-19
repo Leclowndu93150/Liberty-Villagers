@@ -31,6 +31,11 @@ public class LibertyVillagersFabricGameTests {
     }
 
     @GameTest(structure = LibertyVillagersGameTests.STRUCTURE, maxTicks = LibertyVillagersGameTests.CHECK_TICKS)
+    public void configuredFoodsAndSeeds(GameTestHelper helper) {
+        LibertyVillagersGameTests.configuredFoodsAndSeeds(helper);
+    }
+
+    @GameTest(structure = LibertyVillagersGameTests.STRUCTURE, maxTicks = LibertyVillagersGameTests.CHECK_TICKS)
     public void villagerDoesNotTrample(GameTestHelper helper) {
         LibertyVillagersGameTests.villagerDoesNotTrample(helper);
     }

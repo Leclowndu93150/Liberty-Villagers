@@ -14,12 +14,15 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.event.server.ServerStartingEvent;
+import com.leclowndu93150.libertyvillagers.entity.VillagerStaticData;
 
 @Mod(LibertyVillagers.MOD_ID)
 public class LibertyVillagersForge {
     public LibertyVillagersForge() {
         LibertyVillagers.init(FMLPaths.CONFIGDIR.get(), id -> ModList.get().isLoaded(id), ForgeEventFactory::getMobGriefingEvent);
         MinecraftForge.EVENT_BUS.<RegisterCommandsEvent>addListener(event -> LibertyVillagersCommands.register(event.getDispatcher()));
+        MinecraftForge.EVENT_BUS.<ServerStartingEvent>addListener(event -> VillagerStaticData.apply());
         MinecraftForge.EVENT_BUS.<EntityJoinLevelEvent>addListener(event -> {
             if (event.getLevel() instanceof ServerLevel level) EntitySetup.onLoad(event.getEntity(), level);
         });
